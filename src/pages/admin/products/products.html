@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>Productos - Food Store</title>
+</head>
+<body>
+
+    <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
+      <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-3 px-4 py-3.5 sm:px-6">
+        <a href="/src/pages/store/home/home.html" class="flex shrink-0 items-center gap-1.5" aria-label="Food Store - Inicio">
+          <span class="text-xl leading-none" aria-hidden="true">🍕</span>
+          <span class="text-lg font-extrabold tracking-tight text-primary">Food Store</span>
+        </a>
+        <nav class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-slate-500">
+          <a href="/src/pages/store/home/home.html" class="transition hover:text-primary">Tienda</a>
+          <a href="/src/pages/admin/adminHome/adminHome.html" class="font-semibold text-primary">Panel Admin</a>
+          <span data-user-name class="font-semibold text-slate-700"></span>
+          <button type="button" data-logout class="rounded-lg border border-slate-200 bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-600 transition hover:bg-slate-200">
+            Cerrar Sesión
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <div class="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 lg:flex-row">
+      <aside class="w-full shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white shadow-soft lg:w-52">
+        <div class="px-4 pb-3 pt-5">
+          <p class="text-sm font-bold text-primary">Administración</p>
+          <p class="mt-0.5 text-[10px] text-slate-400">Panel de control</p>
+        </div>
+        <nav class="pb-2">
+          <a href="/src/pages/admin/adminHome/adminHome.html" class="sidebar-link"><span class="text-base" aria-hidden="true">📊</span><span>Dashboard</span></a>
+          <a href="/src/pages/admin/categories/categories.html" class="sidebar-link"><span class="text-base" aria-hidden="true">📁</span><span>Categorías</span></a>
+          <a href="/src/pages/admin/products/products.html" class="sidebar-link sidebar-link-active"><span class="text-base" aria-hidden="true">🍔</span><span>Productos</span></a>
+          <a href="/src/pages/admin/orders/orders.html" class="sidebar-link"><span class="text-base" aria-hidden="true">🛍️</span><span>Pedidos</span></a>
+          <div class="mx-4 my-3 border-t border-slate-100"></div>
+          <a href="/src/pages/store/home/home.html" class="sidebar-link"><span class="text-base" aria-hidden="true">🏪</span><span>Ver Tienda</span></a>
+        </nav>
+      </aside>
+      <main class="min-w-0 flex-1">
+        
+      <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h1 class="text-xl font-bold text-slate-800 sm:text-2xl">Gestión de Productos</h1>
+          <p class="mt-1 text-xs text-slate-500">Creá, editá y eliminá los productos del catálogo.</p>
+        </div>
+        <button type="button" id="new-product" class="btn-success">+ Nuevo Producto</button>
+      </div>
+
+      <div class="table-shell overflow-x-auto">
+        <table class="min-w-[1080px]">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Imagen</th>
+              <th>Nombre</th>
+              <th>Descripción</th>
+              <th>Precio</th>
+              <th>Categoría</th>
+              <th>Stock</th>
+              <th>Estado</th>
+              <th class="text-right">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="products-body"></tbody>
+        </table>
+      </div>
+
+      <div id="product-modal" class="modal-backdrop hidden">
+        <div class="modal-panel max-w-md">
+          <form id="product-form" novalidate>
+            <div class="flex items-start justify-between gap-4">
+              <h2 id="product-modal-title" class="text-base font-bold text-slate-800">Nuevo Producto</h2>
+              <button type="button" data-modal-close class="rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-600" aria-label="Cerrar">✕</button>
+            </div>
+            <input type="hidden" id="product-id" />
+
+            <div class="mt-5 space-y-3.5">
+              <div>
+                <label for="product-name" class="label">Nombre</label>
+                <input id="product-name" class="input" placeholder="Ej: Hamburguesa triple" />
+              </div>
+              <div>
+                <label for="product-description" class="label">Descripción</label>
+                <textarea id="product-description" class="textarea" placeholder="Descripción del producto"></textarea>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="product-price" class="label">Precio</label>
+                  <input id="product-price" type="number" min="0.01" step="0.01" class="input" placeholder="0.00" />
+                </div>
+                <div>
+                  <label for="product-stock" class="label">Stock</label>
+                  <input id="product-stock" type="number" min="0" step="1" class="input" placeholder="0" />
+                </div>
+              </div>
+              <div>
+                <label for="product-category" class="label">Categoría</label>
+                <select id="product-category" class="select"></select>
+              </div>
+              <div>
+                <label for="product-image" class="label">URL de Imagen</label>
+                <input id="product-image" class="input" placeholder="https://ejemplo.com/imagen.jpg" />
+                <p class="mt-1 text-[10px] text-slate-400">También podés usar una ruta local, por ejemplo <code>images/burger-triple.jpg</code>.</p>
+              </div>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-600">
+                <input id="product-available" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-primary focus:ring-primary/30" checked />
+                Producto disponible
+              </label>
+              <p id="product-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"></p>
+            </div>
+
+            <button type="submit" class="btn-primary mt-5 w-full">Guardar</button>
+          </form>
+        </div>
+      </div>
+
+      </main>
+    </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-full max-w-sm flex-col items-stretch gap-2 px-4 sm:px-0"></div>
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="./products.ts"></script>
+</body>
+</html>
