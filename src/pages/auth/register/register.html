@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <title>Registro - Food Store</title>
+</head>
+<body>
+
+    <main class="auth-bg flex min-h-screen items-center justify-center px-4 py-10">
+      <section class="w-full max-w-sm rounded-2xl bg-white p-7 shadow-2xl shadow-orange-950/25 sm:p-9">
+        <div class="text-center">
+          <p class="text-2xl font-extrabold tracking-tight text-primary">Food Store</p>
+          <h1 class="mt-1 text-sm font-semibold text-slate-700">Registro</h1>
+        </div>
+
+        <form id="register-form" class="mt-7 space-y-4" novalidate>
+          <div>
+            <label for="register-name" class="label">Nombre</label>
+            <input id="register-name" name="nombre" type="text" class="input" placeholder="Ingresa tu nombre completo" autocomplete="name" />
+          </div>
+          <div>
+            <label for="register-email" class="label">Email</label>
+            <input id="register-email" name="email" type="email" class="input" placeholder="ejemplo@correo.com" autocomplete="email" />
+          </div>
+          <div>
+            <label for="register-password" class="label">Contraseña</label>
+            <input id="register-password" name="password" type="password" class="input" placeholder="Mínimo 6 caracteres" autocomplete="new-password" />
+          </div>
+          <p id="register-error" class="hidden rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-xs font-medium text-rose-700"></p>
+          <button type="submit" class="btn-primary w-1/2">Registrarse</button>
+        </form>
+
+        <p class="mt-4 text-center text-[11px] text-slate-500">
+          ¿Ya tienes cuenta?
+          <a href="/src/pages/auth/login/login.html" class="font-semibold text-blue-600 hover:underline">Inicia sesión</a>
+        </p>
+      </section>
+    </main>
+
+  <div id="modal-root"></div>
+  <div id="toast-root" class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-full max-w-sm flex-col items-stretch gap-2 px-4 sm:px-0"></div>
+  <script type="module" src="/src/main.ts"></script>
+  <script type="module" src="./register.ts"></script>
+</body>
+</html>
