@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Imagen no disponible">
+  <rect width="480" height="320" fill="#f1f5f9"/>
+  <circle cx="240" cy="150" r="72" fill="#e2e8f0"/>
+  <circle cx="240" cy="150" r="52" fill="#f8fafc" stroke="#cbd5e1" stroke-width="4"/>
+  <path d="M196 92v50c0 10 8 18 18 18s18-8 18-18V92m-18 0v116m-11-116v42m22-42v42" fill="none" stroke="#ff5a1f" stroke-width="6" stroke-linecap="round"/>
+  <path d="M300 92c18 0 28 18 28 40s-10 32-24 32v44" fill="none" stroke="#94a3b8" stroke-width="7" stroke-linecap="round"/>
+  <text x="240" y="262" text-anchor="middle" font-family="Inter, Segoe UI, sans-serif" font-size="18" fill="#94a3b8">Imagen no disponible</text>
+</svg>
