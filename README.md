@@ -2,8 +2,8 @@
 
  - Nombre: Santiago Caiciia Massello
  - Comisión 11
- - [Repositorio Github]()
- - [Enlace vídeo](https://youtu.be/a4ynNvyA8do)
+ - [Repositorio Github](https://github.com/scaiciia/TPI-P3-Frontend)
+ - [Enlace vídeo](https://drive.google.com/file/d/1ofvLKhBEPyNUCAfkxpyM9tfA8d5q-uSX/view?usp=sharing)
 
 ---
 
